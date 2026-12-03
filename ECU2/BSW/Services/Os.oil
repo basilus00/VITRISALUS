@@ -1,0 +1,56 @@
+CPU ECU2 {
+    OS OS_ECU2 {
+        STATUS = EXTENDED;
+        STARTUPHOOK = FALSE;
+        ERRORHOOK = TRUE;
+        STACKOVERFLOWHOOK = FALSE;
+        SHUTDOWNHOOK = FALSE;
+        PRETASKHOOK = FALSE;
+        POSTTASKHOOK = FALSE;
+        USEGETSERVICEID = FALSE;
+        USEPARAMETERACCESS = FALSE;
+        USERESSCHEDULER = FALSE;
+        SYSTEMTICKMS = 1;
+    };
+
+    TASK Actuator_Task {
+        PRIORITY = 40;          // Ưu tiên 40
+        SCHEDULE = FULL;        // Hỗ trợ scheduling EXTENDED và Preemptive
+        ACTIVATION = 1;         // Tối đa 1 lần kích hoạt đồng thời
+        AUTOSTART = FALSE;      // Không tự động khởi động (Autosar Activation = FALSE)
+        EVENT EVT_CONTROL_SIGNAL_UPDATE;    // Sử dụng event để kích hoạt
+    }
+
+    TASK ReadControlSignal_Task {
+        PRIORITY = 50;          // Ưu tiên 50 (cao hơn Actuator_Task)
+        SCHEDULE = FULL;        // Hỗ trợ scheduling EXTENDED và Preemptive
+        ACTIVATION = 1;         // Tối đa 1 lần kích hoạt đồng thời
+        AUTOSTART = FALSE;      // Không tự động khởi động (Autosar Activation = FALSE)
+        EVENT EVT_CONTROL_SIGNAL_READ;   // Sử dụng event để kích hoạt
+    }
+
+    EVENT EVT_CONTROL_SIGNAL_READ {
+        MASK = AUTO;      
+    }
+
+    EVENT EVT_CONTROL_SIGNAL_UPDATE {
+        MASK = AUTO;      
+    }
+
+    /* Có thể thêm ALARM nếu cần định kỳ kích hoạt task (tùy chọn) */
+    /*
+    ALARM Alarm_Actuator {
+        COUNTER = SystemCounter;    // Giả định có counter hệ thống
+        ACTION = ACTIVATE TASK Actuator_Task;
+        AUTOSTART = FALSE;          // Không tự động khởi động
+        CYCLETIME = 100;            // Chu kỳ 100ms (tùy chọn)
+    }
+    */
+
+    COUNTER SystemCounter {
+        MINCYCLE = 1;           // Chu kỳ tối thiểu 1 tick
+        MAXALLOWEDVALUE = 0xFFFFFFFF; // Giá trị tối đa của counter
+        TICKSPERBASE = 1;       // 1 tick = 1ms (giả định)
+    }
+    
+};

@@ -1,0 +1,99 @@
+CPU ECU1 {
+    OS ECU1 {
+        STATUS = EXTENDED;
+        STARTUPHOOK = FALSE;
+        ERRORHOOK = FALSE;
+        STACKOVERFLOWHOOK = FALSE;
+        SHUTDOWNHOOK = FALSE;
+        PRETASKHOOK = FALSE;
+        POSTTASKHOOK = FALSE;
+        USEGETSERVICEID = FALSE;
+        USEPARAMETERACCESS = FALSE;
+        USERESSCHEDULER = FALSE;
+        SYSTEMTICKMS = 1;
+    };
+
+    TASK ReadRainSensor_Task {
+        PRIORITY = 40;
+        SCHEDULE = FULL;
+        ACTIVATION = 1;
+        AUTOSTART = TRUE;
+        STACKSIZE = 50;
+        EVENT = EVT_ReadRainDensity;
+    };
+
+    TASK ReadUserInput_Task {
+        PRIORITY = 35;
+        SCHEDULE = FULL;
+        ACTIVATION = 1;
+        AUTOSTART = TRUE;
+        STACKSIZE = 50;
+        EVENT = EVT_ReadUserInput;
+    };
+
+    TASK WiperControl_Task {
+        PRIORITY = 50;
+        SCHEDULE = FULL;
+        ACTIVATION = 1;
+        AUTOSTART = TRUE;
+        STACKSIZE = 50;
+        EVENT = EVT_ProcessWiper;
+    };
+
+    TASK SendWiperData_Task {
+        PRIORITY = 30;
+        SCHEDULE = FULL;
+        ACTIVATION = 1;
+        AUTOSTART = TRUE;
+        STACKSIZE = 50;
+        EVENT = EVT_DataReady;
+    };
+
+    ALARM Alarm_ReadRainSensor_100ms {
+        COUNTER = MainCounter;
+        ACTION = SETEVENT {
+            TASK = ReadRainSensor_Task;
+            EVENT = EVT_ReadRainDensity;
+        };
+        AUTOSTART = TRUE {
+            ALARMTIME = 200;
+            CYCLETIME = 100;
+        };
+    };
+
+    ALARM Alarm_ReadUserInput_100ms {
+        COUNTER = MainCounter;
+        ACTION = SETEVENT {
+            TASK = ReadUserInput_Task;
+            EVENT = EVT_ReadUserInput;
+        };
+        AUTOSTART = TRUE {
+            ALARMTIME = 210;
+            CYCLETIME = 100;
+        };
+    };
+
+    COUNTER MainCounter {
+        MINCYCLE = 1;
+        MAXALLOWEDVALUE = 0xFFFFFFFF;
+        TICKSPERBASE = 1;
+    };
+
+    // Các event tương ứng
+    EVENT EVT_ReadRainDensity {
+        MASK = AUTO;
+    };
+
+    EVENT EVT_ReadUserInput {
+        MASK = AUTO;
+    }
+
+    EVENT EVT_ProcessWiper {
+        MASK = AUTO;
+    };
+
+    EVENT EVT_DataReady {
+        MASK = AUTO;
+    };
+
+};
