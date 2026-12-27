@@ -1,0 +1,290 @@
+VERSION ""
+
+NS_ :
+NS_DESC_
+CM_
+BA_DEF_
+BA_
+VAL_
+CAT_DEF_
+CAT_
+FILTER
+BA_DEF_DEF_
+EV_DATA_
+ENVVAR_DATA_
+SGTYPE_
+SGTYPE_VAL_
+BA_DEF_SGTYPE_
+BA_SGTYPE_
+SIG_TYPE_REF_
+VAL_TABLE_
+SIG_GROUP_
+SIG_VALTYPE_
+SIGTYPE_VALTYPE_
+BO_TX_BU_
+BA_DEF_REL_
+BA_REL_
+BA_DEF_DEF_REL_
+BU_SG_REL_
+BU_EV_REL_
+BU_BO_REL_
+SG_MUL_VAL_
+
+BS_:
+
+BU_: WiperEcu RainSensor InstrumentCluster BCM Diagnostic_Tool
+
+VAL_TABLE_ vtFlag 1 "TRUE" 0 "FALSE" ;
+VAL_TABLE_ vtFaultStatus 1 "Fault_Active" 0 "No_Fault" ;
+VAL_TABLE_ vtWiperModeReq 4 "AUTO" 3 "HIGH" 2 "LOW" 1 "INT" 0 "OFF" ;
+VAL_TABLE_ vtWiperSpeed 3 "HIGH" 2 "LOW" 1 "INT" 0 "OFF" ;
+VAL_TABLE_ vtWiperMode 255 "ON_TRANSITION" 4 "WASH_WIPE" 3 "HIGH" 2 "LOW" 1 "INTERMITTENT" 0 "OFF" ;
+VAL_TABLE_ vtMotorCmd 2 "HIGH" 1 "LOW" 0 "OFF" ;
+VAL_TABLE_ vtWasherState 4 "FAULT" 3 "INHIBITED" 2 "WIPING" 1 "SPRAYING" 0 "IDLE" ;
+
+BO_ 256 frmRainSensorData: 2 RainSensor
+SG_ sigRainIntensity : 0|8@1+ (1,0) [0|100] "%" WiperEcu
+SG_ sigRainSensorFault : 8|1@1+ (1,0) [0|1] "" WiperEcu
+
+BO_ 257 frmEnvironmentData: 3 BCM
+SG_ sigAmbientTemp : 0|16@1- (0.1,0) [-40|85] "degC" WiperEcu
+SG_ sigIgnitionClamp15 : 16|1@1+ (1,0) [0|1] "" WiperEcu
+
+BO_ 272 frmDashboardLamps: 2 WiperEcu
+SG_ sigFaultLamp : 0|1@1+ (1,0) [0|1] "" InstrumentCluster
+SG_ sigLowFluidLamp : 1|1@1+ (1,0) [0|1] "" InstrumentCluster
+SG_ sigWasherInhibitActive : 2|1@1+ (1,0) [0|1] "" InstrumentCluster
+SG_ sigAutoWipeActive : 3|1@1+ (1,0) [0|1] "" InstrumentCluster
+SG_ sigRainSensitivity : 8|8@1+ (1,0) [1|5] "" InstrumentCluster
+
+BO_ 273 frmFrontWiperStatus: 6 WiperEcu
+SG_ sigFrontWiperMode : 0|8@1+ (1,0) [0|255] "" InstrumentCluster,BCM
+SG_ sigFrontMotorCmd : 8|8@1+ (1,0) [0|2] "" Diagnostic_Tool
+SG_ sigFrontWipeCycleCount : 16|8@1+ (1,0) [0|255] "" Diagnostic_Tool
+SG_ sigFrontWasherState : 24|8@1+ (1,0) [0|4] "" InstrumentCluster,Diagnostic_Tool
+SG_ sigFrontTankLevel : 32|8@1+ (1,0) [0|100] "%" InstrumentCluster
+SG_ sigFrontMotorFault : 40|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+SG_ sigFrontPumpFault : 41|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+SG_ sigFrontTankLowFluid : 42|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+SG_ sigFrontTankSensorFault : 43|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+
+BO_ 274 frmRearWiperStatus: 6 WiperEcu
+SG_ sigRearWiperMode : 0|8@1+ (1,0) [0|255] "" InstrumentCluster,BCM
+SG_ sigRearMotorCmd : 8|8@1+ (1,0) [0|2] "" Diagnostic_Tool
+SG_ sigRearWipeCycleCount : 16|8@1+ (1,0) [0|255] "" Diagnostic_Tool
+SG_ sigRearWasherState : 24|8@1+ (1,0) [0|4] "" InstrumentCluster,Diagnostic_Tool
+SG_ sigRearTankLevel : 32|8@1+ (1,0) [0|100] "%" InstrumentCluster
+SG_ sigRearMotorFault : 40|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+SG_ sigRearPumpFault : 41|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+SG_ sigRearTankLowFluid : 42|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+SG_ sigRearTankSensorFault : 43|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+
+BO_ 275 frmDriverInputStatus: 3 WiperEcu
+SG_ sigFrontModeReq : 0|8@1+ (1,0) [0|4] "" BCM,Diagnostic_Tool
+SG_ sigRearModeReq : 8|8@1+ (1,0) [0|4] "" BCM,Diagnostic_Tool
+SG_ sigFrontWashReq : 16|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+SG_ sigRearWashReq : 17|1@1+ (1,0) [0|1] "" Diagnostic_Tool
+SG_ sigAutoEnable : 18|1@1+ (1,0) [0|1] "" InstrumentCluster,Diagnostic_Tool
+
+BO_ 768 frmUDSRequest: 8 Diagnostic_Tool
+SG_ sigUDSServiceID : 0|8@1+ (1,0) [0|255] "" WiperEcu
+SG_ sigUDSSubFunction : 8|8@1+ (1,0) [0|255] "" WiperEcu
+SG_ sigUDSDataByte1 : 16|8@1+ (1,0) [0|255] "" WiperEcu
+SG_ sigUDSDataByte2 : 24|8@1+ (1,0) [0|255] "" WiperEcu
+SG_ sigUDSDataByte3 : 32|8@1+ (1,0) [0|255] "" WiperEcu
+
+BO_ 776 frmUDSResponse: 8 WiperEcu
+SG_ sigUDSPositiveResponse : 0|8@1+ (1,0) [0|255] "" Diagnostic_Tool
+SG_ sigUDSResponseData1 : 8|8@1+ (1,0) [0|255] "" Diagnostic_Tool
+SG_ sigUDSResponseData2 : 16|8@1+ (1,0) [0|255] "" Diagnostic_Tool
+SG_ sigUDSResponseData3 : 24|8@1+ (1,0) [0|255] "" Diagnostic_Tool
+SG_ sigUDSNegativeResponseCode : 32|8@1+ (1,0) [0|255] "" Diagnostic_Tool
+
+BO_ 1281 nmWiperEcu: 8 WiperEcu
+
+BO_ 1282 nmRainSensor: 8 RainSensor
+
+BO_ 1283 nmInstrumentCluster: 8 InstrumentCluster
+
+BO_ 1284 nmBCM: 8 BCM
+
+CM_ BO_ 256 "External Rain Sensor input carrying SigRainIntensity mapped to CpApRainAuto.RpRainIntensity";
+CM_ BO_ 257 "Ambient temperature and ignition status from Body Control Module";
+CM_ BO_ 272 "Warning lamp signals SigFaultLamp and SigLowFluidLamp mapped from CpApWarningMgr.PpDashboardLamps";
+CM_ BO_ 273 "Front wiper and washer subsystem telemetry derived from CpApFrontWiperModeMgr, CpSaFrontWiperMotor, CpSaFrontWasher, and CpApFrontTankMonitor";
+CM_ BO_ 274 "Rear wiper and washer subsystem telemetry derived from CpApRearWiperModeMgr, CpSaRearWiperMotor, CpSaRearWasher, and CpApRearTankMonitor";
+CM_ BO_ 275 "Driver stalk and switch request states from CpApDriverInput";
+CM_ SG_ 256 sigRainIntensity "Mapped to AUTOSAR SystemSignal SigRainIntensity (AdtPercent)";
+CM_ SG_ 272 sigFaultLamp "Mapped to AUTOSAR SystemSignal SigFaultLamp (AdtFlag)";
+CM_ SG_ 272 sigLowFluidLamp "Mapped to AUTOSAR SystemSignal SigLowFluidLamp (AdtFlag)";
+
+BA_DEF_ BO_  "NmAsrMessage" ENUM  "No","Yes";
+BA_DEF_ BU_  "NmAsrNodeIdentifier" HEX 0 255;
+BA_DEF_ BU_  "GenNodSleepTime" INT 0 1000000;
+BA_DEF_ BU_  "NmAsrCanMsgReducedTime" INT 0 0;
+BA_DEF_ BU_  "NmAsrCanMsgCycleOffset" INT 0 0;
+BA_DEF_  "NmAsrBaseAddress" HEX 0 536870911;
+BA_DEF_  "NmAsrMessageCount" INT 1 128;
+BA_DEF_  "GenNWMSleepTime" INT 0 1000000;
+BA_DEF_  "NmAsrCanMsgCycleTime" INT 0 0;
+BA_DEF_  "NmAsrRepeatMessageTime" INT 0 0;
+BA_DEF_  "NmAsrWaitBusSleepTime" INT 0 0;
+BA_DEF_  "NmAsrTimeoutTime" INT 0 0;
+BA_DEF_ BO_  "GenMsgFastOnStart" INT 0 100;
+BA_DEF_ BO_  "DiagRequest" ENUM  "No","Yes";
+BA_DEF_ BO_  "DiagResponse" ENUM  "No","Yes";
+BA_DEF_ BO_  "DiagState" ENUM  "No","Yes";
+BA_DEF_  "Manufacturer" STRING ;
+BA_DEF_  "DatabaseVersion" STRING ;
+BA_DEF_ BU_  "NodeLayerModules" STRING ;
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 500;
+BA_DEF_ SG_  "NWM_WakeupAllowed" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgILSupport" ENUM  "No","Yes";
+BA_DEF_ BU_  "NmNode" ENUM  "no","yes";
+BA_DEF_ BO_  "GenMsgCycleTimeFast" INT 0 100;
+BA_DEF_  "BusType" STRING ;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 50000;
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 100;
+BA_DEF_ BO_  "GenMsgNrOfRepetition" INT 0 10;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "Cyclic","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","IfActive","NoMsgSendType","NotUsed";
+BA_DEF_ SG_  "GenSigInactiveValue" INT 0 100000;
+BA_DEF_ SG_  "GenSigSendType" ENUM  "Cyclic","OnWrite","OnWriteWithRepetition","OnChange","OnChangeWithRepetition","IfActive","IfActiveWithRepetition","NoSigSendType";
+BA_DEF_ SG_  "GenSigStartValue" FLOAT 0 100000000000;
+
+BA_DEF_DEF_  "NmAsrMessage" "No";
+BA_DEF_DEF_  "NmAsrNodeIdentifier" 0;
+BA_DEF_DEF_  "GenNodSleepTime" 0;
+BA_DEF_DEF_  "NmAsrCanMsgReducedTime" 6400;
+BA_DEF_DEF_  "NmAsrCanMsgCycleOffset" 0;
+BA_DEF_DEF_  "NmAsrBaseAddress" 1280;
+BA_DEF_DEF_  "NmAsrMessageCount" 64;
+BA_DEF_DEF_  "GenNWMSleepTime" 0;
+BA_DEF_DEF_  "NmAsrCanMsgCycleTime" 640;
+BA_DEF_DEF_  "NmAsrRepeatMessageTime" 3200;
+BA_DEF_DEF_  "NmAsrWaitBusSleepTime" 1500;
+BA_DEF_DEF_  "NmAsrTimeoutTime" 2000;
+BA_DEF_DEF_  "GenMsgFastOnStart" 0;
+BA_DEF_DEF_  "DiagRequest" "No";
+BA_DEF_DEF_  "DiagResponse" "No";
+BA_DEF_DEF_  "DiagState" "No";
+BA_DEF_DEF_  "Manufacturer" "OEM_WiperWasher";
+BA_DEF_DEF_  "DatabaseVersion" "1.0.0";
+BA_DEF_DEF_  "NodeLayerModules" "AsrNM33.DLL,CANoeILNLVector.DLL";
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "NWM_WakeupAllowed" "Yes";
+BA_DEF_DEF_  "GenMsgILSupport" "Yes";
+BA_DEF_DEF_  "NmNode" "no";
+BA_DEF_DEF_  "GenMsgCycleTimeFast" 10;
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_  "GenMsgCycleTime" 100;
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_  "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_  "GenSigInactiveValue" 0;
+BA_DEF_DEF_  "GenSigSendType" "Cyclic";
+BA_DEF_DEF_  "GenSigStartValue" 0;
+
+BA_ "NmNode" BU_ WiperEcu 1;
+BA_ "NmAsrNodeIdentifier" BU_ WiperEcu 1;
+BA_ "NmNode" BU_ RainSensor 1;
+BA_ "NmAsrNodeIdentifier" BU_ RainSensor 2;
+BA_ "NmNode" BU_ InstrumentCluster 1;
+BA_ "NmAsrNodeIdentifier" BU_ InstrumentCluster 3;
+BA_ "NmNode" BU_ BCM 1;
+BA_ "NmAsrNodeIdentifier" BU_ BCM 4;
+
+BA_ "GenMsgCycleTime" BO_ 256 50;
+BA_ "GenMsgSendType" BO_ 256 0;
+BA_ "GenMsgStartDelayTime" BO_ 256 0;
+
+BA_ "GenMsgCycleTime" BO_ 257 200;
+BA_ "GenMsgSendType" BO_ 257 0;
+BA_ "GenMsgStartDelayTime" BO_ 257 10;
+
+BA_ "GenMsgCycleTime" BO_ 272 100;
+BA_ "GenMsgSendType" BO_ 272 0;
+BA_ "GenMsgStartDelayTime" BO_ 272 5;
+
+BA_ "GenMsgCycleTime" BO_ 273 50;
+BA_ "GenMsgSendType" BO_ 273 0;
+BA_ "GenMsgStartDelayTime" BO_ 273 15;
+
+BA_ "GenMsgCycleTime" BO_ 274 50;
+BA_ "GenMsgSendType" BO_ 274 0;
+BA_ "GenMsgStartDelayTime" BO_ 274 20;
+
+BA_ "GenMsgCycleTime" BO_ 275 50;
+BA_ "GenMsgSendType" BO_ 275 0;
+BA_ "GenMsgStartDelayTime" BO_ 275 25;
+
+BA_ "DiagRequest" BO_ 768 1;
+BA_ "GenMsgCycleTime" BO_ 768 0;
+BA_ "GenMsgSendType" BO_ 768 8;
+BA_ "GenMsgILSupport" BO_ 768 0;
+
+BA_ "DiagResponse" BO_ 776 1;
+BA_ "GenMsgCycleTime" BO_ 776 0;
+BA_ "GenMsgSendType" BO_ 776 8;
+BA_ "GenMsgILSupport" BO_ 776 0;
+
+BA_ "NmAsrMessage" BO_ 1281 1;
+BA_ "GenMsgSendType" BO_ 1281 8;
+BA_ "GenMsgCycleTime" BO_ 1281 0;
+BA_ "GenMsgCycleTimeFast" BO_ 1281 0;
+BA_ "GenMsgILSupport" BO_ 1281 0;
+
+BA_ "NmAsrMessage" BO_ 1282 1;
+BA_ "GenMsgSendType" BO_ 1282 8;
+BA_ "GenMsgCycleTime" BO_ 1282 0;
+BA_ "GenMsgCycleTimeFast" BO_ 1282 0;
+BA_ "GenMsgILSupport" BO_ 1282 0;
+
+BA_ "NmAsrMessage" BO_ 1283 1;
+BA_ "GenMsgSendType" BO_ 1283 8;
+BA_ "GenMsgCycleTime" BO_ 1283 0;
+BA_ "GenMsgCycleTimeFast" BO_ 1283 0;
+BA_ "GenMsgILSupport" BO_ 1283 0;
+
+BA_ "NmAsrMessage" BO_ 1284 1;
+BA_ "GenMsgSendType" BO_ 1284 8;
+BA_ "GenMsgCycleTime" BO_ 1284 0;
+BA_ "GenMsgCycleTimeFast" BO_ 1284 0;
+BA_ "GenMsgILSupport" BO_ 1284 0;
+
+BA_ "GenSigStartValue" SG_ 256 sigRainIntensity 0;
+BA_ "GenSigStartValue" SG_ 256 sigRainSensorFault 0;
+BA_ "GenSigStartValue" SG_ 257 sigAmbientTemp 200;
+BA_ "GenSigStartValue" SG_ 257 sigIgnitionClamp15 0;
+BA_ "GenSigStartValue" SG_ 272 sigFaultLamp 0;
+BA_ "GenSigStartValue" SG_ 272 sigLowFluidLamp 0;
+BA_ "GenSigStartValue" SG_ 272 sigRainSensitivity 3;
+BA_ "GenSigStartValue" SG_ 273 sigFrontWiperMode 0;
+BA_ "GenSigStartValue" SG_ 273 sigFrontTankLevel 100;
+BA_ "GenSigStartValue" SG_ 274 sigRearWiperMode 0;
+BA_ "GenSigStartValue" SG_ 274 sigRearTankLevel 100;
+
+VAL_ 256 sigRainSensorFault 1 "Fault_Active" 0 "No_Fault" ;
+VAL_ 257 sigIgnitionClamp15 1 "TRUE" 0 "FALSE" ;
+VAL_ 272 sigFaultLamp 1 "TRUE" 0 "FALSE" ;
+VAL_ 272 sigLowFluidLamp 1 "TRUE" 0 "FALSE" ;
+VAL_ 272 sigWasherInhibitActive 1 "TRUE" 0 "FALSE" ;
+VAL_ 272 sigAutoWipeActive 1 "TRUE" 0 "FALSE" ;
+VAL_ 273 sigFrontWiperMode 255 "ON_TRANSITION" 4 "WASH_WIPE" 3 "HIGH" 2 "LOW" 1 "INTERMITTENT" 0 "OFF" ;
+VAL_ 273 sigFrontMotorCmd 2 "HIGH" 1 "LOW" 0 "OFF" ;
+VAL_ 273 sigFrontWasherState 4 "FAULT" 3 "INHIBITED" 2 "WIPING" 1 "SPRAYING" 0 "IDLE" ;
+VAL_ 273 sigFrontMotorFault 1 "Fault_Active" 0 "No_Fault" ;
+VAL_ 273 sigFrontPumpFault 1 "Fault_Active" 0 "No_Fault" ;
+VAL_ 273 sigFrontTankLowFluid 1 "TRUE" 0 "FALSE" ;
+VAL_ 273 sigFrontTankSensorFault 1 "Fault_Active" 0 "No_Fault" ;
+VAL_ 274 sigRearWiperMode 255 "ON_TRANSITION" 4 "WASH_WIPE" 3 "HIGH" 2 "LOW" 1 "INTERMITTENT" 0 "OFF" ;
+VAL_ 274 sigRearMotorCmd 2 "HIGH" 1 "LOW" 0 "OFF" ;
+VAL_ 274 sigRearWasherState 4 "FAULT" 3 "INHIBITED" 2 "WIPING" 1 "SPRAYING" 0 "IDLE" ;
+VAL_ 274 sigRearMotorFault 1 "Fault_Active" 0 "No_Fault" ;
+VAL_ 274 sigRearPumpFault 1 "Fault_Active" 0 "No_Fault" ;
+VAL_ 274 sigRearTankLowFluid 1 "TRUE" 0 "FALSE" ;
+VAL_ 274 sigRearTankSensorFault 1 "Fault_Active" 0 "No_Fault" ;
+VAL_ 275 sigFrontModeReq 4 "AUTO" 3 "HIGH" 2 "LOW" 1 "INT" 0 "OFF" ;
+VAL_ 275 sigRearModeReq 4 "AUTO" 3 "HIGH" 2 "LOW" 1 "INT" 0 "OFF" ;
+VAL_ 275 sigFrontWashReq 1 "TRUE" 0 "FALSE" ;
+VAL_ 275 sigRearWashReq 1 "TRUE" 0 "FALSE" ;
+VAL_ 275 sigAutoEnable 1 "TRUE" 0 "FALSE" ;
